@@ -1,0 +1,9 @@
+apiVersion: 1
+datasources:
+  - name: Telemetry
+    uid: telemetry
+    type: postgres
+    url: db:5432
+    user: watch
+    secureJsonData: {password: watch}
+    jsonData: {database: watch, sslmode: disable, postgresVersion: 1600}

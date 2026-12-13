@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+psycopg[binary]
+redis
+langchain-core
+langchain-community
+langchain-ollama
+langgraph
+faiss-cpu
+boto3
+pytest

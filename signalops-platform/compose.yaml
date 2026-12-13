@@ -1,0 +1,22 @@
+services:
+  mongo:
+    image: mongo:7
+    volumes: [data:/data/db]
+  aws:
+    image: localstack/localstack:4.0
+    environment: {SERVICES: s3}
+    volumes: ['./init.sh:/etc/localstack/init/ready.d/init.sh']
+  api:
+    build: .
+    environment:
+      MONGO_URL: mongodb://mongo:27017
+      AWS_ENDPOINT_URL: http://aws:4566
+      AWS_ACCESS_KEY_ID: test
+      AWS_SECRET_ACCESS_KEY: test
+    depends_on: [mongo,aws]
+  web:
+    build: frontend
+    ports: ['3001:80']
+    depends_on: [api]
+volumes:
+  data:

@@ -1,0 +1,23 @@
+services:
+  aws:
+    image: localstack/localstack:4.0
+    ports: ["4566:4566"]
+    environment:
+      SERVICES: sqs,dynamodb,s3,lambda,iam,apigateway,cloudwatch,logs
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./init.sh:/etc/localstack/init/ready.d/init.sh
+  api:
+    build: .
+    ports: ["8000:8000"]
+    environment: &env
+      AWS_ENDPOINT_URL: http://aws:4566
+      AWS_ACCESS_KEY_ID: test
+      AWS_SECRET_ACCESS_KEY: test
+      AWS_REGION: us-east-1
+    depends_on: [aws]
+  worker:
+    build: .
+    command: python poll.py
+    environment: *env
+    depends_on: [aws]
